@@ -1,0 +1,734 @@
+<!-- Rochi.Automation · מערכת ניהול מוסד · אפליקציה מאוחדת (דמו · נתוני דמה) -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rochi.Automation · מערכת ניהול מוסד</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#222630; --brand:#283A5E; --brand-d:#1e2c47; --brand2:#3E6FB5; --gold:#B8860B; --gold2:#D8A93A;
+    --line:#E2E6EE; --soft:#F0F3F8; --paper:#F5F7FB; --card:#FFFFFF; --muted:#76808F;
+    --green:#2E7D52; --green-bg:#E8F3EC; --amber:#B5791D; --amber-bg:#FBF1E2; --red:#C0394A; --red-bg:#FBEAEC;
+    --kod-bg:#ECEFFB; --kod-tx:#4A55A8; --kod-ac:#6B73C4;
+    --tan-bg:#E8F3EC; --tan-tx:#2E7D52; --tan-ac:#3FA06A;
+    --mat-bg:#E9F0FB; --mat-tx:#345E9C; --mat-ac:#4E7FC4;
+    --eng-bg:#F0ECF9; --eng-tx:#6B4B9E; --eng-ac:#8B6BC4;
+    --lit-bg:#FBF1E2; --lit-tx:#A86E1A; --lit-ac:#D49A33;
+    --his-bg:#FBEAEC; --his-tx:#B23A47; --his-ac:#D45F6B;
+    --mad-bg:#E3F2F1; --mad-tx:#2C8077; --mad-ac:#45A99E;
+    --art-bg:#FBEEE2; --art-tx:#B5681F; --art-ac:#D88E45;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{direction:rtl;font-family:"Heebo",Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.45;-webkit-font-smoothing:antialiased}
+
+  /* ===== LOGIN ===== */
+  #login{position:fixed;inset:0;z-index:100;display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(135deg,#283A5E,#1e2c47 60%,#3a2c55)}
+  @media(max-width:760px){#login{grid-template-columns:1fr}#login .brandside{display:none}}
+  #login .brandside{padding:56px;color:#fff;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+  #login .brandside::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(216,169,58,.16),transparent 70%);inset-block-start:-120px;inset-inline-start:-90px}
+  #login .blogo{font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:38px;letter-spacing:.5px;margin-bottom:6px;position:relative}
+  #login .blogo .dot{color:var(--gold2)}
+  #login .btag{color:var(--gold2);font-size:12px;font-weight:700;letter-spacing:2.5px;margin-bottom:38px;position:relative}
+  #login .bh{font-family:"Frank Ruhl Libre",serif;font-size:29px;font-weight:700;line-height:1.3;max-width:420px;position:relative}
+  #login .bp{color:#c3cde0;font-size:15px;margin-top:16px;max-width:400px;position:relative;line-height:1.6}
+  #login .bfeat{margin-top:30px;display:flex;flex-direction:column;gap:11px;position:relative}
+  #login .bfeat div{display:flex;align-items:center;gap:10px;color:#dde4f0;font-size:14px}
+  #login .bfeat .ck{width:22px;height:22px;border-radius:50%;background:rgba(216,169,58,.2);color:var(--gold2);display:grid;place-items:center;font-size:12px;font-weight:700}
+  #login .formside{background:var(--card);display:flex;align-items:center;justify-content:center;padding:40px;overflow-y:auto}
+  .loginbox{width:100%;max-width:370px}
+  .loginbox h2{font-family:"Frank Ruhl Libre",serif;font-size:25px;color:var(--brand);margin:0 0 4px}
+  .loginbox .ls{color:var(--muted);font-size:14px;margin:0 0 22px}
+  .field{margin-bottom:15px}
+  .field label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:6px}
+  .field input,.field select{width:100%;font-family:"Heebo";font-size:14px;border:1.5px solid var(--line);border-radius:11px;padding:11px 13px;outline:none;transition:.15s;background:var(--paper)}
+  .field input:focus,.field select:focus{border-color:var(--brand2);background:#fff;box-shadow:0 0 0 3px rgba(62,111,181,.1)}
+  .loginbtn{width:100%;font-family:"Heebo";font-weight:700;font-size:15px;color:#fff;background:var(--brand);border:0;border-radius:11px;padding:13px;cursor:pointer;transition:.15s;margin-top:4px}
+  .loginbtn:hover{background:var(--brand2)}
+  .ldiv{display:flex;align-items:center;gap:12px;margin:20px 0 14px;color:var(--muted);font-size:12px}
+  .ldiv::before,.ldiv::after{content:"";flex:1;height:1px;background:var(--line)}
+  .quickgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .quick{font-family:"Heebo";font-weight:700;font-size:12px;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:11px 6px;cursor:pointer;transition:.15s;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--brand);text-align:center}
+  .quick:hover{border-color:var(--brand2);background:var(--soft);transform:translateY(-1px)}
+  .quick .qi{font-size:20px}.quick small{font-size:9.5px;color:var(--muted);font-weight:500;line-height:1.1}
+
+  /* ===== SHELL ===== */
+  #app{display:none;min-height:100vh;grid-template-columns:238px 1fr;grid-template-rows:auto 1fr}
+  #app.show{display:grid}
+  .topbar{grid-column:1/-1;background:var(--brand);color:#fff;display:flex;align-items:center;gap:14px;padding:11px 20px}
+  .topbar .logo{font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:18px;letter-spacing:.3px}
+  .topbar .logo .dot{color:var(--gold2)}
+  .topbar .logo span{color:#aeb9cf;font-size:10px;font-weight:600;letter-spacing:1px;margin-inline-start:5px}
+  .topbar .inst{font-size:13px;color:#aeb9cf;border-inline-start:1px solid #44557a;padding-inline-start:14px}
+  .topbar .demo{font-size:11px;color:#cdd6e6;border:1px solid #44557a;border-radius:20px;padding:3px 10px}
+  .topbar .right{margin-inline-start:auto;display:flex;align-items:center;gap:12px}
+  .roleSel-wrap{display:flex;align-items:center;gap:7px;font-size:12px;color:#aeb9cf}
+  #roleSel{font-family:"Heebo";font-size:12.5px;font-weight:700;color:#fff;background:#1e2c47;border:1px solid #44557a;border-radius:9px;padding:7px 12px;cursor:pointer}
+  .uchip{display:flex;align-items:center;gap:9px;font-size:13px}
+  .uchip .who{text-align:left;line-height:1.2}.uchip .who b{display:block;font-size:13.5px}.uchip .who span{font-size:11px;color:#aeb9cf}
+  .uchip .av{width:32px;height:32px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-weight:700;font-family:"Frank Ruhl Libre",serif;color:#3a2c05}
+  .logout{background:transparent;border:0;color:#aeb9cf;cursor:pointer;font-size:18px;padding:4px}.logout:hover{color:#fff}
+
+  .sidebar{background:var(--card);border-inline-start:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:3px}
+  .navitem{display:flex;align-items:center;gap:11px;font-size:14px;font-weight:600;color:var(--muted);padding:11px 13px;border-radius:11px;cursor:pointer;transition:.13s;border:1px solid transparent}
+  .navitem:hover{background:var(--soft);color:var(--brand)}
+  .navitem.on{background:var(--brand);color:#fff}
+  .navitem .ni{font-size:17px;width:22px;text-align:center}
+  .navitem .nbadge{margin-inline-start:auto;background:var(--amber);color:#fff;font-size:11px;font-weight:700;border-radius:20px;padding:1px 8px}
+  .navitem.on .nbadge{background:var(--gold);color:#3a2c05}
+  .navsec{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.5px;padding:14px 13px 6px;opacity:.7}
+
+  .main{padding:26px 30px 60px;overflow-x:hidden;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+  .pagehead h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:25px;margin:0;color:var(--brand)}
+  .pagehead .ph-s{font-size:13.5px;color:var(--muted);margin-top:3px}
+
+  .banner{display:flex;align-items:center;gap:11px;background:var(--kod-bg);border:1px solid #d6daf3;border-radius:13px;padding:13px 16px;margin-bottom:18px;font-size:13.5px;color:var(--kod-tx)}
+  .banner.warn{background:var(--amber-bg);border-color:#f1e3c8;color:var(--amber)}
+  .banner.ok{background:var(--green-bg);border-color:#cfe6da;color:var(--green)}
+  .banner .bi{font-size:19px}.banner b{color:var(--brand)}
+  .filter{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+  .filter select{font-family:"Heebo";font-size:13.5px;font-weight:700;color:var(--ink);background:var(--card);border:1.5px solid var(--brand2);border-radius:10px;padding:8px 14px;cursor:pointer}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+  .card h2{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:17px;margin:0 0 3px;color:var(--brand);display:flex;align-items:center;gap:8px}
+  .card .hs{font-size:12.5px;color:var(--muted);margin:0 0 14px}
+  .dot2{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block}
+  .btn{font-family:"Heebo";font-weight:700;font-size:13px;cursor:pointer;border-radius:10px;padding:9px 16px;border:1px solid transparent;transition:.15s}
+  .btn.go{background:var(--brand2);color:#fff}.btn.go:hover{background:var(--brand)}
+  .btn.ghost{background:transparent;color:var(--brand2);border-color:var(--line)}.btn.ghost:hover{background:var(--soft)}
+  .btn.gold{background:var(--gold);color:#3a2c05}.btn.gold:hover{background:var(--gold2)}
+  .btn.sm{padding:6px 12px;font-size:12px}
+  .btn:disabled{opacity:.45;cursor:default}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:8px}
+  @media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .stat .sl{font-size:12.5px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:7px}
+  .stat .sv{font-family:"Frank Ruhl Libre",serif;font-size:30px;font-weight:900;color:var(--brand);margin-top:6px}
+  .stat .sd{font-size:11.5px;color:var(--green);font-weight:600;margin-top:2px}
+  .stat .si{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:15px}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:900px){.twocol{grid-template-columns:1fr}}
+  .qa{display:flex;align-items:center;gap:11px;padding:11px 2px;border-bottom:1px solid #F0F2F6;font-size:13.5px}.qa:last-child{border-bottom:0}
+  .qa .qi{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:15px;background:var(--soft);flex:none}
+  .qa .qt{flex:1}.qa .qt b{display:block;font-size:13.5px}.qa .qt span{font-size:12px;color:var(--muted)}
+
+  /* forms */
+  .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-bottom:6px}
+  @media(max-width:700px){.formgrid{grid-template-columns:1fr}}
+  .formgrid .full{grid-column:1/-1}
+  .frow label{display:block;font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:5px}
+  .frow input,.frow select{width:100%;font-family:"Heebo";font-size:13.5px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;background:var(--paper);transition:.15s}
+  .frow input:focus,.frow select:focus{border-color:var(--brand2);background:#fff;box-shadow:0 0 0 3px rgba(62,111,181,.1)}
+
+  /* generic list table */
+  .ltable{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .lrow{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #F0F2F6;font-size:13.5px}.lrow:last-child{border-bottom:0}
+  .lrow.head{background:var(--soft);font-weight:700;color:var(--brand);font-size:12.5px}
+  .lrow .grow{flex:1;min-width:0}
+  .badge2{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px}
+  .badge2.on{background:var(--green-bg);color:var(--green)}.badge2.off{background:var(--red-bg);color:var(--red)}
+  .badge2.neu{background:var(--soft);color:var(--muted)}
+
+  /* timetable */
+  .gridcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;overflow-x:auto}
+  .tt{display:grid;grid-template-columns:96px repeat(6,minmax(120px,1fr));gap:1px;background:var(--line);border-radius:8px;overflow:hidden;min-width:860px}
+  .hcell{background:var(--brand);color:#fff;font-weight:700;font-size:13.5px;text-align:center;padding:10px 4px;font-family:"Frank Ruhl Libre",serif}
+  .hcell.corner{background:var(--brand-d);font-size:11.5px;font-weight:600;color:#c7d2e6}
+  .tcell{background:var(--soft);padding:6px 8px;display:flex;flex-direction:column;justify-content:center;min-height:46px}
+  .tcell b{font-size:12px;color:var(--ink);font-weight:700}.tcell span{font-size:10px;color:var(--muted);direction:ltr;text-align:right}
+  .ecell{background:var(--card)}
+  .ecell.editable{cursor:pointer;display:flex;align-items:center;justify-content:center;color:transparent;font-size:18px;font-weight:700;transition:.12s}
+  .ecell.editable:hover{background:var(--soft);color:var(--brand2)}
+  .blk{border-radius:8px;margin:2px;padding:6px 8px;display:flex;flex-direction:column;justify-content:center;border-inline-end:3px solid var(--line);position:relative;overflow:hidden}
+  .blk b{font-size:12px;font-weight:700;line-height:1.2}.blk small{font-size:10px;opacity:.85;margin-top:1px}
+  .blk.kod{background:var(--kod-bg);color:var(--kod-tx);border-inline-end-color:var(--kod-ac)}
+  .blk.tan{background:var(--tan-bg);color:var(--tan-tx);border-inline-end-color:var(--tan-ac)}
+  .blk.mat{background:var(--mat-bg);color:var(--mat-tx);border-inline-end-color:var(--mat-ac)}
+  .blk.eng{background:var(--eng-bg);color:var(--eng-tx);border-inline-end-color:var(--eng-ac)}
+  .blk.lit{background:var(--lit-bg);color:var(--lit-tx);border-inline-end-color:var(--lit-ac)}
+  .blk.his{background:var(--his-bg);color:var(--his-tx);border-inline-end-color:var(--his-ac)}
+  .blk.mad{background:var(--mad-bg);color:var(--mad-tx);border-inline-end-color:var(--mad-ac)}
+  .blk.art{background:var(--art-bg);color:var(--art-tx);border-inline-end-color:var(--art-ac)}
+  .blk.dim{opacity:.5}.blk.mine{box-shadow:inset 0 0 0 2.5px var(--gold)}
+  .blk.mine::after{content:"שלי";position:absolute;top:3px;inset-inline-start:5px;font-size:9px;font-weight:800;color:var(--gold)}
+  .blk .rm{position:absolute;top:2px;inset-inline-start:3px;width:16px;height:16px;border-radius:50%;background:rgba(0,0,0,.08);color:inherit;font-size:11px;line-height:16px;text-align:center;cursor:pointer;opacity:0;transition:.12s}
+  .blk:hover .rm{opacity:.8}.blk .rm:hover{background:var(--red);color:#fff;opacity:1}
+  .kicon{font-size:10px;margin-inline-start:3px}
+  .showing{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--brand);font-weight:600;background:var(--soft);border-radius:20px;padding:6px 14px;margin-bottom:12px}
+  .lp{font-size:11.5px;font-weight:700;border-radius:20px;padding:2px 9px}.lp.k{background:var(--kod-bg);color:var(--kod-tx)}.lp.t{background:var(--mat-bg);color:var(--mat-tx)}
+  .legend{display:flex;flex-wrap:wrap;gap:7px 14px;margin-top:14px;font-size:12px;color:var(--muted);align-items:center}
+  .legend i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-inline-start:5px;vertical-align:middle}.legend .mk{box-shadow:inset 0 0 0 2px var(--gold);background:#fff}
+
+  /* calendar */
+  .yearlayout{display:grid;grid-template-columns:1fr 320px;gap:16px;align-items:start}@media(max-width:900px){.yearlayout{grid-template-columns:1fr}}
+  .fmonth{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+  .fhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:2px}
+  .fhead h3{font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:27px;margin:0;color:var(--brand)}
+  .fhead .yr{font-family:"Frank Ruhl Libre",serif;font-size:17px;color:var(--gold);font-weight:700}
+  .curpill{font-size:11px;font-weight:700;color:#3a2c05;background:var(--gold);border-radius:20px;padding:3px 11px;margin-inline-start:auto}
+  .fsub{font-size:12px;color:var(--muted);margin:6px 0 12px}
+  .wkrow{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:5px}
+  .wk{text-align:center;font-size:11.5px;color:var(--muted);font-weight:700;font-family:"Frank Ruhl Libre",serif}
+  .daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+  .day{min-height:56px;border:1px solid var(--line);border-radius:9px;padding:4px 5px;display:flex;flex-direction:column;background:#fff;position:relative}
+  .day.empty{border:0;background:transparent}
+  .day .dn{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:11.5px;color:var(--brand);align-self:flex-end}
+  .day.hol{background:var(--kod-bg);border-color:#d6daf3}.day.blk{background:#F3F4F7}.day.exam{background:var(--lit-bg);border-color:#f1e3c8}
+  .day .ev{margin-top:auto;font-size:10px;font-weight:700;line-height:1.15;border-radius:5px;padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#fff}
+  .day .ev.hol{color:var(--kod-tx)}.day .ev.blk{color:#6c7280}.day .ev.exam{color:var(--lit-tx)}
+  .day.today{outline:2.5px solid var(--brand2);outline-offset:-2px}.day.today .dn{color:var(--brand2)}
+  .day .tt2{position:absolute;top:4px;inset-inline-start:5px;font-size:8.5px;font-weight:700;color:var(--brand2)}
+  .flegend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:14px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+  .flegend i{width:11px;height:11px;border-radius:4px;display:inline-block;margin-inline-start:5px;vertical-align:middle}
+  .thumbs{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-content:start}.thumbs .tt-h{grid-column:1/-1;font-size:12px;color:var(--muted);font-weight:600}
+  .thumb{border:1px solid var(--line);border-radius:11px;padding:8px 9px;cursor:pointer;background:#fff;transition:.14s}
+  .thumb:hover{border-color:var(--brand2);transform:translateY(-1px)}.thumb.on{border-color:var(--brand2);background:var(--soft);box-shadow:inset 0 0 0 1px var(--brand2)}
+  .thumb .tn{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:13px;color:var(--brand);display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+  .thumb .tn .c{font-size:8.5px;font-weight:700;color:#3a2c05;background:var(--gold);border-radius:10px;padding:1px 6px}
+  .thumb .mini{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.thumb .mini i{aspect-ratio:1;border-radius:2px;background:#EEF1F6}
+  .thumb .mini i.hol{background:var(--kod-ac)}.thumb .mini i.blk{background:#AfB3Bd}.thumb .mini i.exam{background:var(--lit-ac)}
+  .thumb .c2{font-size:10px;color:var(--muted);font-weight:600;margin-top:5px}
+
+  /* approvals */
+  .pipe{display:flex;align-items:center;flex-wrap:wrap;margin:6px 0 8px}
+  .step{display:flex;align-items:center;gap:8px;font-size:13px}
+  .step .n{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;background:var(--soft);color:var(--muted);border:1.5px solid var(--line)}
+  .step.done .n{background:var(--green);color:#fff;border-color:var(--green)}.step.active .n{background:var(--brand2);color:#fff;border-color:var(--brand2)}
+  .step.muted b{color:var(--muted)}.arrow{width:30px;height:2px;background:var(--line);margin:0 5px}
+  .row{display:flex;align-items:center;gap:13px;padding:13px 2px;border-bottom:1px solid #F0F2F6}.row:last-child{border-bottom:0}
+  .row .ico{width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;font-size:17px;background:var(--soft)}
+  .row .ico.g{background:var(--tan-bg)}.row .ico.a{background:var(--lit-bg)}
+  .row .tx{flex:1;min-width:0}.row .tx b{font-size:14px;display:block;font-weight:700}.row .tx span{font-size:12.5px;color:var(--muted)}
+  .tag{font-size:11.5px;font-weight:700;padding:3px 11px;border-radius:20px;white-space:nowrap}
+  .tag.sent{background:var(--mat-bg);color:var(--mat-tx)}.tag.rev{background:var(--lit-bg);color:var(--amber)}.tag.ok{background:var(--tan-bg);color:var(--green)}
+  .grp{display:flex;gap:7px}
+
+  /* budget */
+  .budtrack{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+  .budtrack .bt-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+  .budtrack .bt-h b{font-family:"Frank Ruhl Libre",serif;font-size:18px;color:var(--brand)}
+  .budtrack .bt-h .appr{font-size:13px;color:var(--muted)}.budtrack .bt-h .appr b{font-size:15px;color:var(--ink);font-family:"Heebo"}
+  .barwrap{position:relative;height:30px;background:var(--soft);border-radius:9px;overflow:hidden;margin-bottom:12px}
+  .seg{position:absolute;top:0;height:100%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff}
+  .seg.used{background:var(--green);z-index:3}.seg.commit{background:var(--tan-ac);z-index:2}.seg.proj{background:#c9d3e2;color:var(--brand);z-index:1}
+  .budlegend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.budlegend i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-inline-start:5px;vertical-align:middle}
+  .certnote{font-size:12px;color:var(--muted);margin-top:6px}
+
+  /* attendance */
+  .attwrap{display:grid;grid-template-columns:290px 1fr;gap:16px;align-items:start}@media(max-width:820px){.attwrap{grid-template-columns:1fr}}
+  .sess{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:9px;cursor:pointer;transition:.14s;background:#fff}
+  .sess:hover{border-color:var(--brand2)}.sess.on{border-color:var(--brand2);background:var(--soft);box-shadow:inset 0 0 0 1px var(--brand2)}
+  .sess .si{width:36px;height:36px;border-radius:10px;flex:none;display:grid;place-items:center;font-size:15px;background:var(--mat-bg)}
+  .sess .st{flex:1;min-width:0}.sess .st b{font-size:13.5px;display:block;font-weight:700}.sess .st span{font-size:11.5px;color:var(--muted)}
+  .pill{font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;white-space:nowrap}.pill.pend{background:var(--amber-bg);color:var(--amber)}.pill.done{background:var(--green-bg);color:var(--green)}
+  .panel{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff;min-height:200px}
+  .panel .ph{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+  .panel .ph h3{font-family:"Frank Ruhl Libre",serif;font-size:18px;margin:0;color:var(--brand)}.panel .ph .meta{font-size:12px;color:var(--muted)}
+  .countbar{display:flex;gap:14px;font-size:13px;font-weight:700;margin:10px 0 12px}.countbar .cp{color:var(--green)}.countbar .ca{color:var(--red)}
+  .stud{display:flex;align-items:center;gap:12px;padding:9px 2px;border-bottom:1px solid #F0F2F6}.stud:last-of-type{border-bottom:0}.stud .nm{flex:1;font-size:13px;font-weight:600}
+  .att-toggle{display:flex;gap:5px}.att-toggle button{font-family:"Heebo";font-size:12px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:8px;padding:5px 12px;cursor:pointer}
+  .att-toggle button.pres.on{background:var(--green);border-color:var(--green);color:#fff}.att-toggle button.abs.on{background:var(--red);border-color:var(--red);color:#fff}
+  .submit{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .lockmsg{display:flex;align-items:center;gap:10px;background:var(--green-bg);border:1px solid #cfe6da;border-radius:12px;padding:13px 15px;font-size:13px;color:var(--green);font-weight:600;margin-top:6px}
+  .emptyp{text-align:center;color:var(--muted);padding:40px 10px;font-size:14px}
+
+  /* reports/quota */
+  .quota{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+  .quota .qtop{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}
+  .quota .qtop b{font-family:"Frank Ruhl Libre",serif;font-size:16px;color:var(--brand)}.quota .qtop span{font-size:13px;color:var(--muted);font-weight:600}
+  .qbar{height:11px;background:var(--soft);border-radius:7px;overflow:hidden}.qbar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--tan-ac));border-radius:7px}
+  .qnote{font-size:12.5px;color:var(--muted);margin-top:9px}
+
+  /* modal */
+  #modal{position:fixed;inset:0;z-index:160;background:rgba(30,40,60,.5);display:none;align-items:center;justify-content:center;padding:20px}
+  #modal.show{display:flex}
+  .modalcard{background:#fff;border-radius:16px;padding:22px;width:100%;max-width:400px;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:fade .2s ease}
+  .modalcard h3{font-family:"Frank Ruhl Libre",serif;font-size:19px;color:var(--brand);margin:0 0 4px}
+  .modalcard .mh{font-size:12.5px;color:var(--muted);margin:0 0 16px}
+  .modalcard .mactions{display:flex;gap:10px;margin-top:18px}
+
+  #toast{position:fixed;inset-block-end:24px;inset-inline-start:50%;transform:translateX(-50%) translateY(20px);background:var(--brand);color:#fff;padding:13px 22px;border-radius:12px;font-size:14px;font-weight:600;box-shadow:0 10px 30px rgba(40,58,94,.3);opacity:0;pointer-events:none;transition:.3s;z-index:200}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  #toast.bad{background:var(--red)}
+</style>
+
+<!-- ===== LOGIN ===== -->
+<div id="login">
+  <div class="brandside">
+    <div class="blogo">Rochi<span class="dot">.</span>Automation</div>
+    <div class="btag">AUTOMATE · INTEGRATE · SIMPLIFY</div>
+    <div class="bh">מערכת ניהול מוסד — שעות, נוכחות ושכר במקום אחד.</div>
+    <div class="bp">כל התהליכים הידניים של המזכירות הופכים למערכת אחת מסודרת, מאובטחת ומבוססת הרשאות.</div>
+    <div class="bfeat">
+      <div><span class="ck">✓</span> בניית מערכת שעות ואישורה</div>
+      <div><span class="ck">✓</span> איסוף נוכחות אוטומטי מהמורות</div>
+      <div><span class="ck">✓</span> חישוב שכר ומעקב תקציב מדויק</div>
+    </div>
+  </div>
+  <div class="formside">
+    <div class="loginbox">
+      <h2>כניסה למערכת</h2>
+      <p class="ls">בית יעקב · נתוני דמה להדגמה</p>
+      <div class="field"><label>אימייל</label><input type="email" value="rochi@school.org.il"></div>
+      <div class="field"><label>סיסמה</label><input type="password" value="••••••••"></div>
+      <button class="loginbtn" onclick="doLogin('manager')">כניסה</button>
+      <div class="ldiv">כניסה מהירה לפי תפקיד</div>
+      <div class="quickgrid">
+        <button class="quick" onclick="doLogin('manager')"><span class="qi">👩‍💼</span>מנהלת<small>תצוגה מלאה</small></button>
+        <button class="quick" onclick="doLogin('coordinator')"><span class="qi">📋</span>רכזת<small>מורות ושיבוץ</small></button>
+        <button class="quick" onclick="doLogin('secretary')"><span class="qi">🗂️</span>מזכירה<small>תלמידות וקבלות</small></button>
+        <button class="quick" onclick="doLogin('payroll')"><span class="qi">💵</span>חשבת שכר<small>שכר ותשלום</small></button>
+        <button class="quick" onclick="doLogin('accounts')"><span class="qi">📈</span>מנהלת חשבונות<small>תקציב</small></button>
+        <button class="quick" onclick="doLogin('teacher')"><span class="qi">👩‍🏫</span>מורה<small>נוכחות</small></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== APP ===== -->
+<div id="app">
+  <div class="topbar">
+    <div class="logo">Rochi<span class="dot">.</span>Automation<span>· מערכת ניהול מוסד</span></div>
+    <div class="inst">בית יעקב</div>
+    <span class="demo">הדגמה · נתוני דמה</span>
+    <div class="right">
+      <div class="roleSel-wrap">מעבר תפקיד:
+        <select id="roleSel" onchange="setRole(this.value)">
+          <option value="manager">מנהלת</option>
+          <option value="coordinator">רכזת</option>
+          <option value="secretary">מזכירה</option>
+          <option value="payroll">חשבת שכר</option>
+          <option value="accounts">מנהלת חשבונות</option>
+          <option value="teacher">מורה</option>
+        </select>
+      </div>
+      <div class="uchip"><div class="who"><b id="uname">רוחי</b><span id="urole">מנהלת</span></div><div class="av" id="uav">ר</div></div>
+      <button class="logout" title="יציאה" onclick="logout()">⎋</button>
+    </div>
+  </div>
+  <div class="sidebar" id="sidebar"></div>
+  <div class="main" id="main"></div>
+</div>
+<div id="modal"><div class="modalcard" id="modalcard"></div></div>
+<div id="toast"></div>
+
+<script>
+/* ===================== SHARED STATIC DATA ===================== */
+const slots=[
+  {n:'שחרית',t:'08:30–09:00'},{n:'שיעור 1',t:'09:00–09:45'},{n:'שיעור 2',t:'10:05–10:50'},
+  {n:'שיעור 3',t:'10:50–11:35'},{n:'שיעור 4',t:'11:50–12:35'},{n:'שיעור 5',t:'12:35–13:20'},
+  {n:'שיעור 6',t:'13:35–14:15'},{n:'שיעור 7',t:'14:25–15:05'},{n:'שיעור 8',t:'15:05–15:45'},
+  {n:'שיעור 9',t:'16:05–16:45'},{n:'שיעור 10',t:'16:45–17:25'},{n:'שיעור 11',t:'17:35–18:15'},{n:'',t:'18:15–19:00'}
+];
+const days=['ראשון','שני','שלישי','רביעי','חמישי','שישי'];
+const shared=[
+  {d:0,s:0,sp:2,sub:'קודש',cls:'kod',k:1,shared:1},{d:1,s:0,sp:1,sub:'קודש',cls:'kod',k:1,shared:1},
+  {d:2,s:0,sp:2,sub:'קודש',cls:'kod',k:1,shared:1},{d:3,s:0,sp:1,sub:'קודש',cls:'kod',k:1,shared:1},
+  {d:4,s:0,sp:2,sub:'קודש',cls:'kod',k:1,shared:1},
+  {d:0,s:2,sp:1,sub:'תנ״ך',te:'הרב כהן',cls:'tan',shared:1},{d:2,s:2,sp:1,sub:'מחשבת',te:'הרב לוי',cls:'tan',shared:1}
+];
+const subjColor={'תכנות':'mat','פיתוח Web':'eng','בסיסי נתונים':'mad','פרויקט גמר':'eng','מתמטיקה':'his','אנגלית':'art','אלגוריתמים':'mad','שרטוט טכני':'his','תכן אדריכלי':'art','תוכנת תכנון':'eng','תולדות האדריכלות':'lit','סטודיו עיצוב':'art','עיצוב גרפי':'eng','צילום':'mad','טיפוגרפיה':'lit','סטודיו דיגיטלי':'art','תולדות האמנות':'his'};
+const colorCycle=['mat','eng','mad','his','art','lit'];
+
+/* ===================== MUTABLE STATE (in-memory DB) ===================== */
+let scheduleDB={
+  'תכנות':[
+    {d:0,s:3,sp:2,sub:'תכנות',te:'גב׳ מזרחי',cls:'mat'},{d:0,s:6,sp:2,sub:'פיתוח Web',te:'גב׳ מזרחי',cls:'eng'},
+    {d:1,s:2,sp:2,sub:'בסיסי נתונים',te:'מר אברהם',cls:'mad'},{d:1,s:6,sp:2,sub:'תכנות',te:'גב׳ מזרחי',cls:'mat'},
+    {d:2,s:3,sp:3,sub:'פרויקט גמר',te:'מר אברהם',cls:'eng'},{d:3,s:2,sp:2,sub:'מתמטיקה',te:'גב׳ לוי',cls:'his'},
+    {d:3,s:6,sp:2,sub:'אנגלית',te:'גב׳ כץ',cls:'art'},{d:4,s:3,sp:2,sub:'אלגוריתמים',te:'מר אברהם',cls:'mad'}
+  ],
+  'אדריכלות':[
+    {d:0,s:3,sp:2,sub:'שרטוט טכני',te:'גב׳ רוט',cls:'his'},{d:0,s:6,sp:2,sub:'תכן אדריכלי',te:'אדר׳ גולן',cls:'art'},
+    {d:1,s:2,sp:3,sub:'תוכנת תכנון',te:'אדר׳ גולן',cls:'eng'},{d:2,s:3,sp:2,sub:'תולדות האדריכלות',te:'גב׳ רוט',cls:'lit'},
+    {d:3,s:2,sp:2,sub:'שרטוט טכני',te:'גב׳ רוט',cls:'his'},{d:4,s:3,sp:3,sub:'סטודיו עיצוב',te:'אדר׳ גולן',cls:'art'}
+  ],
+  'עיצוב גרפי':[
+    {d:0,s:3,sp:2,sub:'עיצוב גרפי',te:'גב׳ שגב',cls:'eng'},{d:0,s:6,sp:2,sub:'צילום',te:'מר דרור',cls:'mad'},
+    {d:1,s:2,sp:2,sub:'טיפוגרפיה',te:'גב׳ שגב',cls:'lit'},{d:2,s:3,sp:3,sub:'סטודיו דיגיטלי',te:'גב׳ שגב',cls:'art'},
+    {d:3,s:2,sp:2,sub:'תולדות האמנות',te:'גב׳ רוט',cls:'his'}
+  ]
+};
+let teachersDB=[
+  {name:'גב׳ מזרחי',tz:'012345678',phone:'050-1234567',track:'תכנות',subject:'תכנות',quota:160,active:true},
+  {name:'מר אברהם',tz:'023456789',phone:'052-2345678',track:'תכנות',subject:'בסיסי נתונים',quota:120,active:true},
+  {name:'גב׳ רוט',tz:'034567890',phone:'054-3456789',track:'אדריכלות',subject:'שרטוט טכני',quota:140,active:true},
+  {name:'אדר׳ גולן',tz:'045678901',phone:'053-4567890',track:'אדריכלות',subject:'תכן אדריכלי',quota:100,active:true},
+  {name:'גב׳ שגב',tz:'056789012',phone:'050-5678901',track:'עיצוב גרפי',subject:'עיצוב גרפי',quota:120,active:true}
+];
+let subjectsDB={
+  'תכנות':[{sub:'תכנות',quota:160,sem:'שנתי'},{sub:'פיתוח Web',quota:90,sem:'ב׳'},{sub:'בסיסי נתונים',quota:120,sem:'שנתי'},{sub:'פרויקט גמר',quota:80,sem:'ב׳'},{sub:'אלגוריתמים',quota:100,sem:'שנתי'},{sub:'מתמטיקה',quota:120,sem:'שנתי'},{sub:'אנגלית',quota:90,sem:'שנתי'}],
+  'אדריכלות':[{sub:'שרטוט טכני',quota:140,sem:'שנתי'},{sub:'תכן אדריכלי',quota:100,sem:'שנתי'},{sub:'תוכנת תכנון',quota:90,sem:'שנתי'},{sub:'תולדות האדריכלות',quota:60,sem:'א׳'},{sub:'סטודיו עיצוב',quota:120,sem:'שנתי'},{sub:'אנגלית',quota:90,sem:'שנתי'}],
+  'עיצוב גרפי':[{sub:'עיצוב גרפי',quota:120,sem:'שנתי'},{sub:'צילום',quota:60,sem:'א׳'},{sub:'טיפוגרפיה',quota:70,sem:'שנתי'},{sub:'סטודיו דיגיטלי',quota:110,sem:'שנתי'},{sub:'תולדות האמנות',quota:60,sem:'ב׳'},{sub:'אנגלית',quota:90,sem:'שנתי'}]
+};
+let studentsDB=[
+  {name:'אסתר ברנדויין',track:'תכנות'},{name:'חנה גולדמן',track:'תכנות'},{name:'מירי פרידמן',track:'תכנות'},
+  {name:'שירה כהן',track:'אדריכלות'},{name:'רבקה לוי',track:'אדריכלות'},{name:'דבורה מזרחי',track:'עיצוב גרפי'},
+  {name:'יעל אברמוביץ׳',track:null},{name:'תמר רוט',track:null},{name:'נחמה שגב',track:null},
+  {name:'ברכה דרייזן',track:null},{name:'עדינה וייס',track:null},{name:'שרה לנדאו',track:null}
+];
+let receiptsDB=[
+  {provider:'ד״ר לוינשטיין',amount:2500,track:'תכנות',status:'pending',file:'קבלה_הרצאה.pdf'},
+  {provider:'סטודיו אורן',amount:1800,track:'עיצוב גרפי',status:'paid',file:'receipt_studio.pdf'}
+];
+let paymentsDB=[
+  {teacher:'גב׳ מזרחי',month:'אייר',lessons:40,status:'paid'},
+  {teacher:'גב׳ מזרחי',month:'סיון',lessons:42,status:'unpaid'},
+  {teacher:'מר אברהם',month:'סיון',lessons:38,status:'unpaid'},
+  {teacher:'גב׳ רוט',month:'סיון',lessons:31,status:'unpaid'},
+  {teacher:'אדר׳ גולן',month:'סיון',lessons:28,status:'paid'}
+];
+const students=studentsDB.map(s=>s.name); // for attendance roster
+let sessions=[
+  {id:'s1',day:'ראשון',date:'כ״ז סיון',sub:'תכנות',slots:'שיעורים 3–4',status:'pending'},
+  {id:'s2',day:'ראשון',date:'כ״ז סיון',sub:'פיתוח Web',slots:'שיעורים 7–8',status:'pending'},
+  {id:'s3',day:'שני',date:'כ״א סיון',sub:'תכנות',slots:'שיעורים 7–8',status:'done',absent:['מירי פרידמן']}
+];
+const ME='גב׳ מזרחי';
+
+function heb(n){if(n===15)return 'ט״ו';if(n===16)return 'ט״ז';const o=['','א','ב','ג','ד','ה','ו','ז','ח','ט'],t=['','י','כ','ל'];let s=t[Math.floor(n/10)]+o[n%10];return s.length>1?s.slice(0,-1)+'״'+s.slice(-1):s+'׳';}
+const WK=['א','ב','ג','ד','ה','ו','ש'];
+const months=[
+  {nm:'תשרי',len:30,start:6,ev:[{d:1,t:'ראש השנה',k:'hol',sp:2},{d:10,t:'יום כיפור',k:'hol'},{d:15,t:'סוכות',k:'hol',sp:7},{d:23,t:'פתיחת שנה',k:'blk'}]},
+  {nm:'חשון',len:29,start:1,ev:[{d:5,t:'יום עיון מורות',k:'blk'},{d:12,t:'אספת הורים',k:'blk'}]},
+  {nm:'כסלו',len:30,start:2,ev:[{d:20,t:'ערב חנוכה',k:'blk'},{d:25,t:'חנוכה',k:'hol',sp:6}]},
+  {nm:'טבת',len:29,start:4,ev:[{d:1,t:'חנוכה',k:'hol',sp:2},{d:10,t:'צום עשרה בטבת',k:'hol'},{d:24,t:'מבחני חורף',k:'exam',sp:3}]},
+  {nm:'שבט',len:30,start:6,ev:[{d:7,t:'טיול שנתי',k:'blk'},{d:15,t:'ט״ו בשבט',k:'hol'}]},
+  {nm:'אדר',len:29,start:1,ev:[{d:14,t:'פורים',k:'hol'},{d:15,t:'שושן פורים',k:'hol'},{d:18,t:'מבחני מתכונת',k:'exam',sp:3}]},
+  {nm:'ניסן',len:30,start:3,ev:[{d:15,t:'פסח',k:'hol',sp:7}]},
+  {nm:'אייר',len:29,start:5,ev:[{d:4,t:'יום הזיכרון',k:'hol'},{d:5,t:'יום העצמאות',k:'hol'},{d:18,t:'ל״ג בעומר',k:'hol'}]},
+  {nm:'סיון',len:30,start:0,cur:1,today:27,ev:[{d:6,t:'שבועות',k:'hol',sp:2},{d:20,t:'מבחני סיכום',k:'exam',sp:4},{d:27,t:'מסיבת סיום',k:'blk'}]},
+  {nm:'תמוז',len:29,start:2,ev:[{d:17,t:'צום י״ז בתמוז',k:'hol'}]},
+  {nm:'אב',len:30,start:4,ev:[{d:1,t:'חופשת הקיץ',k:'blk',sp:29},{d:9,t:'תשעה באב',k:'hol'}]},
+  {nm:'אלול',len:29,start:6,ev:[{d:20,t:'הכנות לשנה החדשה',k:'blk'},{d:25,t:'פתיחת הרשמה',k:'blk'}]}
+];
+
+/* ===================== NAV / ROLES ===================== */
+const NAV={
+  manager:[{id:'dashboard',ic:'🏠',t:'דשבורד'},{id:'year',ic:'📅',t:'לוח שנתי'},{id:'schedule',ic:'🗓️',t:'מערכת שעות'},{id:'approvals',ic:'✅',t:'ממתינים לאישור',badge:3},{id:'budget',ic:'💰',t:'שכר ותקציב'},{id:'reports',ic:'📊',t:'דוחות'}],
+  coordinator:[{id:'co_teachers',ic:'👩‍🏫',t:'מורות'},{id:'co_subjects',ic:'📓',t:'מקצועות ומכסות'},{id:'co_schedule',ic:'🗓️',t:'שיבוץ שיעורים'},{id:'co_send',ic:'📤',t:'שליחה לאישור'}],
+  secretary:[{id:'sec_students',ic:'🧑‍🎓',t:'שיבוץ תלמידות'},{id:'sec_attendance',ic:'✏️',t:'תיקון נוכחות'},{id:'sec_receipts',ic:'🧾',t:'קבלות מרצים'},{id:'year',ic:'📅',t:'לוח שנתי'}],
+  payroll:[{id:'pay_payroll',ic:'💵',t:'שכר חודשי'},{id:'pay_export',ic:'📊',t:'ייצוא לחשבת'}],
+  accounts:[{id:'acc_budget',ic:'📈',t:'תקציב'},{id:'acc_receipts',ic:'🧾',t:'אישור תשלומים'}],
+  teacher:[{id:'myboard',ic:'📚',t:'המערכת שלי'},{id:'attend',ic:'📝',t:'דיווח נוכחות',badge:2},{id:'myreports',ic:'⏱️',t:'הדיווחים שלי'}]
+};
+const ROLE_INFO={
+  manager:{name:'רוחי',role:'מנהלת',av:'ר',def:'dashboard'},
+  coordinator:{name:'מירי כהן',role:'רכזת מגמת תכנות',av:'מ',def:'co_teachers'},
+  secretary:{name:'שרה לוי',role:'מזכירה',av:'ש',def:'sec_students'},
+  payroll:{name:'רבקה דהן',role:'חשבת שכר',av:'ר',def:'pay_payroll'},
+  accounts:{name:'חנה פרץ',role:'מנהלת חשבונות',av:'ח',def:'acc_budget'},
+  teacher:{name:'גב׳ מזרחי',role:'מורה · מגמת תכנות',av:'מ',def:'myboard'}
+};
+let role='manager',page='dashboard',curTrack='תכנות',activeSess=null;const attState={};
+
+/* ===================== ROUTER ===================== */
+function buildNav(){
+  const sb=document.getElementById('sidebar');
+  sb.innerHTML='<div class="navsec">'+(role==='teacher'?'אזור אישי':'תפריט')+'</div>';
+  NAV[role].forEach(n=>{const el=document.createElement('div');el.className='navitem'+(n.id===page?' on':'');el.dataset.id=n.id;
+    el.innerHTML='<span class="ni">'+n.ic+'</span>'+n.t+(n.badge?'<span class="nbadge">'+n.badge+'</span>':'');el.onclick=()=>nav(n.id);sb.appendChild(el);});
+}
+function nav(id){page=id;buildNav();const m=document.getElementById('main');m.innerHTML='';m.style.animation='none';void m.offsetWidth;m.style.animation='';(RENDER[id]||(()=>{m.innerHTML='<div class="card">בקרוב…</div>';}))(m);}
+function setRole(r){role=r;const info=ROLE_INFO[r];page=info.def;
+  document.getElementById('roleSel').value=r;
+  document.getElementById('uname').textContent=info.name;document.getElementById('urole').textContent=info.role;document.getElementById('uav').textContent=info.av;
+  buildNav();nav(page);}
+function doLogin(r){document.getElementById('login').style.display='none';document.getElementById('app').classList.add('show');setRole(r);}
+function logout(){document.getElementById('app').classList.remove('show');document.getElementById('login').style.display='';}
+
+/* ===================== MODAL + TOAST ===================== */
+function openModal(html){document.getElementById('modalcard').innerHTML=html;document.getElementById('modal').classList.add('show');}
+function closeModal(){document.getElementById('modal').classList.remove('show');}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+let tm;function toast(msg,bad){const el=document.getElementById('toast');el.textContent=msg;el.className='show'+(bad?' bad':'');clearTimeout(tm);tm=setTimeout(()=>el.className='',2300);}
+
+/* ===================== TIMETABLE ENGINE ===================== */
+function drawTT(elId,blocks,opt){opt=opt||{};const g=document.getElementById(elId);if(!g)return;g.innerHTML='';
+  const corner=document.createElement('div');corner.className='hcell corner';corner.textContent='משבצת';corner.style.gridColumn='1';corner.style.gridRow='1';g.appendChild(corner);
+  days.forEach((d,i)=>{const h=document.createElement('div');h.className='hcell';h.textContent=d;h.style.gridColumn=(i+2);h.style.gridRow='1';g.appendChild(h);});
+  slots.forEach((s,i)=>{const c=document.createElement('div');c.className='tcell';c.innerHTML=(s.n?'<b>'+s.n+'</b>':'')+'<span>'+s.t+'</span>';c.style.gridColumn='1';c.style.gridRow=(i+2);g.appendChild(c);});
+  // occupancy for editable empty-cell detection
+  const occ={};blocks.forEach(b=>{for(let i=0;i<b.sp;i++)occ[b.d+'-'+(b.s+i)]=1;});
+  for(let d=0;d<6;d++)for(let s=0;s<slots.length;s++){
+    if(occ[d+'-'+s])continue;
+    const e=document.createElement('div');e.className='ecell'+(opt.editable?' editable':'');
+    if(opt.editable){e.textContent='+';e.onclick=()=>openAssign(d,s);}
+    e.style.gridColumn=(d+2);e.style.gridRow=(s+2);g.appendChild(e);
+  }
+  blocks.forEach((b,bi)=>{const mine=opt.me&&b.te===opt.me;const el=document.createElement('div');el.className='blk '+b.cls+(opt.me?(mine?' mine':' dim'):'');
+    el.style.gridColumn=(b.d+2);el.style.gridRow=(b.s+2)+' / span '+b.sp;
+    let html='<b>'+b.sub+(b.k?'<span class="kicon">✡</span>':'')+'</b>';if(b.te)html+='<small>'+b.te+'</small>';
+    if(opt.editable&&!b.shared)html+='<span class="rm" onclick="removeBlock('+bi+');event.stopPropagation()">✕</span>';
+    el.innerHTML=html;g.appendChild(el);});
+}
+function buildLegend(elId,blocks,withMine){const seen=new Map();blocks.forEach(b=>{if(!seen.has(b.sub))seen.set(b.sub,b.cls);});
+  let h=withMine?'<span><i class="mk"></i>השיעורים שלי</span>':'';
+  h+=[...seen].map(([sub,cls])=>'<span><i style="background:var(--'+cls+'-ac)"></i>'+sub+'</span>').join('');
+  if(withMine)h+='<span style="color:var(--muted)">· שאר המגמה עמום</span>';
+  document.getElementById(elId).innerHTML=h;
+}
+function currentSchedBlocks(){return shared.concat(scheduleDB[curTrack]);}
+function redrawCo(){drawTT('tt',currentSchedBlocks(),{editable:true});buildLegend('legend',currentSchedBlocks(),false);}
+
+/* assignment modal */
+let pendingCell=null;
+function openAssign(d,s){pendingCell={d,s};
+  const subs=subjectsDB[curTrack].map(x=>'<option value="'+x.sub+'">'+x.sub+'</option>').join('');
+  const tchByTrack=teachersDB.filter(t=>t.track===curTrack&&t.active);
+  const tch=(tchByTrack.length?tchByTrack:teachersDB.filter(t=>t.active)).map(t=>'<option value="'+t.name+'">'+t.name+'</option>').join('');
+  openModal('<h3>שיבוץ שיעור</h3><p class="mh">'+days[d]+' · '+slots[s].n+' · מגמת '+curTrack+'</p>'+
+    '<div class="frow" style="margin-bottom:12px"><label>מקצוע</label><select id="asSub">'+subs+'</select></div>'+
+    '<div class="frow" style="margin-bottom:12px"><label>מורה</label><select id="asTe">'+tch+'</select></div>'+
+    '<div class="frow"><label>מספר שיעורים במפגש</label><select id="asSp"><option value="1">שיעור אחד</option><option value="2" selected>2 שיעורים</option><option value="3">3 שיעורים</option></select></div>'+
+    '<div class="mactions"><button class="btn go" onclick="doAssign()">שבץ</button><button class="btn ghost" onclick="closeModal()">ביטול</button></div>');
+}
+function conflict(te,d,s,sp){const all=currentSchedBlocks();for(const b of all){if(b.te!==te)continue;if(b.d!==d)continue;
+  for(let i=0;i<sp;i++){const row=s+i;if(row>=b.s&&row<b.s+b.sp)return true;}}return false;}
+function doAssign(){const sub=document.getElementById('asSub').value,te=document.getElementById('asTe').value,sp=+document.getElementById('asSp').value;
+  const {d,s}=pendingCell;
+  // bounds: don't overflow grid
+  if(s+sp>slots.length){toast('אין מספיק משבצות פנויות למפגש בגודל הזה',true);return;}
+  // overlap with existing block in same track on same day/rows
+  const occBlocks=currentSchedBlocks();for(const b of occBlocks){if(b.d!==d)continue;for(let i=0;i<sp;i++){const row=s+i;if(row>=b.s&&row<b.s+b.sp){toast('המשבצת תפוסה — בחרי משבצת פנויה',true);return;}}}
+  if(conflict(te,d,s,sp)){toast('⚠ '+te+' כבר משובצת באותה שעה — שיבוץ נחסם',true);return;}
+  scheduleDB[curTrack].push({d,s,sp,sub,te,cls:subjColor[sub]||colorCycle[(scheduleDB[curTrack].length)%colorCycle.length]});
+  closeModal();redrawCo();toast('✓ '+sub+' שובץ ל'+te);
+}
+function removeBlock(bi){const b=scheduleDB[curTrack][bi];if(!b||b.shared)return;scheduleDB[curTrack].splice(bi,1);redrawCo();toast('השיבוץ הוסר');}
+
+/* ===================== RENDERERS ===================== */
+const RENDER={};
+
+/* ---- MANAGER ---- */
+RENDER.dashboard=(m)=>{m.innerHTML=
+  '<div class="pagehead"><div><h1>שלום רוחי 👋</h1><div class="ph-s">סיון תשפ״ו · מבט מהיר על המוסד</div></div></div>'+
+  '<div class="stats">'+
+    '<div class="stat"><div class="sl"><span class="si" style="background:var(--mat-bg)">🗓️</span>מגמות פעילות</div><div class="sv">3</div><div class="sd">תכנות · אדריכלות · עיצוב</div></div>'+
+    '<div class="stat"><div class="sl"><span class="si" style="background:var(--tan-bg)">👩‍🏫</span>מורות</div><div class="sv">'+teachersDB.filter(t=>t.active).length+'</div><div class="sd">כולן משובצות</div></div>'+
+    '<div class="stat"><div class="sl"><span class="si" style="background:var(--amber-bg)">✅</span>ממתין לאישורך</div><div class="sv">3</div><div class="sd" style="color:var(--amber)">דורש טיפול</div></div>'+
+    '<div class="stat"><div class="sl"><span class="si" style="background:var(--lit-bg)">📝</span>דיווחים חסרים</div><div class="sv">'+sessions.filter(s=>s.status==='pending').length+'</div><div class="sd" style="color:var(--amber)">לפני סגירת חודש</div></div>'+
+  '</div>'+
+  '<div class="twocol">'+
+    '<div class="card"><h2><span class="dot2"></span>דורש את תשומת לבך</h2><p class="hs">פעולות שממתינות לך</p>'+
+      '<div class="qa"><div class="qi">📋</div><div class="qt"><b>מערכת מגמת תכנות</b><span>נשלחה לאישור סופי</span></div><span class="tag sent">לאישור</span></div>'+
+      '<div class="qa"><div class="qi">✏️</div><div class="qt"><b>מגמת אדריכלות — סבב תיקונים</b><span>הוחזר עם הערות</span></div><span class="tag rev">בתיקון</span></div>'+
+      '<div class="qa"><div class="qi">⏱️</div><div class="qt"><b>2 דיווחי נוכחות חסרים</b><span>גב׳ מזרחי · לפני סגירת החודש</span></div><span class="tag rev">תזכורת</span></div>'+
+    '</div>'+
+    '<div class="card"><h2><span class="dot2"></span>מצב תקציב — מבט על</h2><p class="hs">סך כל המגמות מול מאושר</p>'+budBar(76,14,8)+
+      '<div class="budlegend" style="margin-top:12px"><span><i style="background:var(--green)"></i>נוצל 76%</span><span><i style="background:var(--tan-ac)"></i>התחייב 14%</span><span><i style="background:#c9d3e2"></i>צפוי 8%</span></div>'+
+      '<p class="certnote">תקציב מאושר: ₪ 420,000 · נותר פנוי: ₪ 8,400</p></div>'+
+  '</div>';};
+
+RENDER.year=(m)=>{m.innerHTML='<div class="pagehead"><div><h1>לוח שנתי</h1><div class="ph-s">חגים עבריים אוטומטיים + אירועים חוסמים · תשפ״ו</div></div></div>'+
+  '<div class="yearlayout"><div class="fmonth" id="fmonth"></div><div class="thumbs" id="thumbs"></div></div>';
+  renderThumbs();const ci=months.findIndex(x=>x.cur);renderFeatured(ci<0?0:ci);};
+function dayMap(mo){const map={};(mo.ev||[]).forEach(e=>{for(let i=0;i<(e.sp||1);i++){const dd=e.d+i;if(dd<=mo.len)map[dd]={t:e.t,k:e.k,head:i===0};}});return map;}
+function renderFeatured(idx){const mo=months[idx],map=dayMap(mo);let cells='';
+  for(let i=0;i<mo.start;i++)cells+='<div class="day empty"></div>';
+  for(let d=1;d<=mo.len;d++){const e=map[d],today=(mo.today===d);let cls='day'+(e?' '+e.k:'')+(today?' today':'');
+    let inner=(today?'<span class="tt2">היום</span>':'')+'<span class="dn">'+heb(d)+'</span>';if(e&&e.head)inner+='<span class="ev '+e.k+'">'+e.t+'</span>';cells+='<div class="'+cls+'">'+inner+'</div>';}
+  document.getElementById('fmonth').innerHTML='<div class="fhead"><h3>'+mo.nm+'</h3><span class="yr">תשפ״ו</span>'+(mo.cur?'<span class="curpill">● נוכחי</span>':'')+'</div>'+
+    '<p class="fsub">על כל יום רואים את האירוע עצמו — לא רק שהוא חסום.</p>'+
+    '<div class="wkrow">'+WK.map(w=>'<div class="wk">'+w+'</div>').join('')+'</div><div class="daygrid">'+cells+'</div>'+
+    '<div class="flegend"><span><i style="background:var(--kod-ac)"></i>חג / מועד</span><span><i style="background:#AfB3Bd"></i>חסימה</span><span><i style="background:var(--lit-ac)"></i>מבחנים</span></div>';
+  [...document.querySelectorAll('.thumb')].forEach((t,i)=>t.classList.toggle('on',i===idx));}
+function renderThumbs(){let html='<div class="tt-h">לחצו על חודש להגדלה</div>';
+  months.forEach((mo,idx)=>{const map=dayMap(mo);let mini='';for(let i=0;i<mo.start;i++)mini+='<i></i>';
+    for(let d=1;d<=mo.len;d++){const e=map[d];mini+='<i'+(e?' class="'+e.k+'"':'')+'></i>';}
+    html+='<div class="thumb" data-i="'+idx+'"><div class="tn">'+mo.nm+(mo.cur?'<span class="c">נוכחי</span>':'')+'</div><div class="mini">'+mini+'</div><div class="c2">'+((mo.ev||[]).length||'אין')+' אירועים</div></div>';});
+  const host=document.getElementById('thumbs');host.innerHTML=html;host.querySelectorAll('.thumb').forEach(t=>t.onclick=()=>renderFeatured(+t.dataset.i));}
+
+RENDER.schedule=(m)=>{m.innerHTML='<div class="pagehead"><div><h1>מערכת שעות</h1><div class="ph-s">תצוגה · כל מגמה מערכת נפרדת · הקודש משותף</div></div>'+
+  '<div class="filter">מגמה:<select id="trackSel"></select></div></div>'+
+  '<div class="showing">מציג: <span class="lp k">קודש · משותף</span><span style="color:var(--muted)">+</span><span class="lp t" id="trkLabel">מגמת '+curTrack+'</span></div>'+
+  '<div class="gridcard"><div class="tt" id="tt"></div><div class="legend" id="legend"></div></div>';
+  fillTrackSel(()=>{drawTT('tt',currentSchedBlocks(),{});buildLegend('legend',currentSchedBlocks(),false);document.getElementById('trkLabel').textContent='מגמת '+curTrack;});
+  drawTT('tt',currentSchedBlocks(),{});buildLegend('legend',currentSchedBlocks(),false);};
+function fillTrackSel(cb){const sel=document.getElementById('trackSel');Object.keys(scheduleDB).forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent='מגמת '+t;if(t===curTrack)o.selected=true;sel.appendChild(o);});sel.onchange=()=>{curTrack=sel.value;cb();};}
+
+RENDER.approvals=(m)=>{m.innerHTML='<div class="pagehead"><div><h1>ממתינים לאישור</h1><div class="ph-s">כל הבקשות שמחכות לך במקום אחד</div></div></div>'+
+  '<div class="card"><h2><span class="dot2"></span>פס מעקב — אישור מערכת שנתית</h2><p class="hs">כל מערכת עוברת את שרשרת האישורים</p>'+
+   '<div class="pipe"><div class="step done"><span class="n">✓</span><b>טיוטה</b></div><div class="arrow"></div><div class="step done"><span class="n">✓</span><b>נשלח</b></div><div class="arrow"></div><div class="step active"><span class="n">3</span><b>נבדק · הערות</b></div><div class="arrow"></div><div class="step muted"><span class="n">4</span><b>אושר סופית</b></div></div></div>'+
+  '<div class="card"><h2><span class="dot2"></span>ממתין לאישורך</h2><div id="approvals">'+
+   '<div class="row"><div class="ico g">📋</div><div class="tx"><b>רכזת מגמת תכנות — מערכת שנתית</b><span>נשלחה לאישור · '+scheduleDB["תכנות"].length+' שיבוצים · מכסה תקינה</span></div><span class="tag sent">נשלח לאישור</span><div class="grp"><button class="btn ghost sm" onclick="toast(\'נפתח לעיון\')">עיון</button><button class="btn go sm" onclick="approve(this)">אישור סופי</button></div></div>'+
+   '<div class="row"><div class="ico a">✏️</div><div class="tx"><b>רכזת מגמת אדריכלות — סבב תיקונים 2</b><span>הוחזר עם 3 הערות</span></div><span class="tag rev">נבדק · הערות</span><div class="grp"><button class="btn ghost sm" onclick="toast(\'הערות נפתחו\')">הערות</button></div></div>'+
+   '<div class="row"><div class="ico">🚪</div><div class="tx"><b>שינוי שוטף — בדיקת חדר</b><span>גב׳ רוט · אומת ע״י המזכירה</span></div><span class="tag sent">לאישור</span><div class="grp"><button class="btn go sm" onclick="approve(this)">אישור</button></div></div>'+
+  '</div></div>';};
+function approve(btn){const row=btn.closest('.row');row.style.transition='.3s';row.style.opacity='0';
+  setTimeout(()=>{const box=document.getElementById('approvals');row.remove();if(box&&!box.querySelector('.row'))box.innerHTML='<div style="text-align:center;color:var(--green);padding:24px;font-weight:600">✓ הכל מאושר — אין בקשות ממתינות</div>';},300);
+  toast('✓ אושר סופית · נחשף לחשבת השכר');}
+
+function budBar(used,commit,proj){return '<div class="barwrap"><div class="seg used" style="width:'+used+'%;right:0">'+(used>=12?used+'%':'')+'</div><div class="seg commit" style="width:'+(used+commit)+'%;right:0"></div><div class="seg proj" style="width:'+(used+commit+proj)+'%;right:0"></div></div>';}
+function budgetView(title){const data=[{nm:'תכנות',appr:180000,used:74,commit:15,proj:7},{nm:'אדריכלות',appr:150000,used:80,commit:12,proj:6},{nm:'עיצוב גרפי',appr:90000,used:71,commit:16,proj:9}];
+  let html='<div class="pagehead"><div><h1>'+title+'</h1><div class="ph-s">שלוש שכבות ודאות · מתעדכן אוטומטית מהנוכחות והתשלומים</div></div></div>'+
+    '<div class="banner"><span class="bi">💡</span><div>התקציב אינו מוזן ידנית — הוא <b>תצוגה מחושבת</b>: נוצל בפועל (שולם) · התחייב (נוכחות שטרם שולמה) · צפוי (שיבוץ מאושר).</div></div>';
+  data.forEach(t=>{const tot=t.used+t.commit+t.proj;html+='<div class="budtrack"><div class="bt-h"><b>מגמת '+t.nm+'</b><div class="appr">תקציב מאושר: <b>₪ '+t.appr.toLocaleString()+'</b></div></div>'+budBar(t.used,t.commit,t.proj)+
+    '<div class="budlegend"><span><i style="background:var(--green)"></i>נוצל '+t.used+'%</span><span><i style="background:var(--tan-ac)"></i>התחייב '+t.commit+'%</span><span><i style="background:#c9d3e2"></i>צפוי '+t.proj+'%</span><span style="margin-inline-start:auto;color:var(--'+(tot>100?'red':'green')+');font-weight:700">'+(tot<=100?'בתקציב':'חריגה')+'</span></div></div>';});
+  return html;}
+RENDER.budget=(m)=>{m.innerHTML=budgetView('שכר ותקציב');};
+RENDER.acc_budget=(m)=>{m.innerHTML=budgetView('תקציב');};
+
+RENDER.reports=(m)=>{m.innerHTML='<div class="pagehead"><div><h1>דוחות</h1><div class="ph-s">סיון תשפ״ו</div></div></div>'+
+  '<div class="twocol"><div class="card"><h2><span class="dot2"></span>דוחות זמינים</h2>'+
+   ['שעות למורה','נוכחות תלמידות','שכר חודשי','ניצול מכסה','ניצול תקציב','דיווחים חסרים'].map(r=>'<div class="qa"><div class="qi">📄</div><div class="qt"><b>'+r+'</b><span>לחודש הנוכחי</span></div><button class="btn ghost sm" onclick="toast(\'מפיק '+r+'…\')">הפקה</button></div>').join('')+'</div>'+
+   exportCard()+'</div>';};
+function exportCard(){return '<div class="card"><h2><span class="dot2"></span>ייצוא לחשבת השכר</h2><p class="hs">קובץ אקסל: מי לימדה החודש וכמה שיעורים</p>'+
+   '<div class="ltable" style="border:0"><div class="lrow head"><div class="grow">מורה</div><div style="width:110px">שיעורים</div></div>'+
+   payrollByTeacher().map(r=>'<div class="lrow"><div class="grow">'+r.t+'</div><div style="width:110px;color:var(--muted)">'+r.n+' שיעורים</div></div>').join('')+'</div>'+
+   '<button class="btn go" style="margin-top:14px;width:100%" onclick="toast(\'מוריד קובץ אקסל…\')">⬇ ייצוא לאקסל</button></div>';}
+function payrollByTeacher(){const cur=paymentsDB.filter(p=>p.month==='סיון');return cur.map(p=>({t:p.teacher,n:p.lessons}));}
+RENDER.pay_export=(m)=>{m.innerHTML='<div class="pagehead"><div><h1>ייצוא לחשבת השכר</h1><div class="ph-s">סיון תשפ״ו</div></div></div>'+exportCard();};
+
+/* ---- COORDINATOR ---- */
+RENDER.co_teachers=(m)=>{m.innerHTML='<div class="pagehead"><div><h1>מורות</h1><div class="ph-s">הוספת מורות, שיוך למקצוע וקביעת מכסה</div></div></div>'+
+  '<div class="card"><h2><span class="dot2"></span>הוספת מורה</h2><div class="formgrid">'+
+   '<div class="frow"><label>שם מלא</label><input id="tName" placeholder="שם המורה"></div>'+
+   '<div class="frow"><label>תעודת זהות</label><input id="tTz" placeholder="9 ספרות"></div>'+
+   '<div class="frow"><label>טלפון</label><input id="tPhone" placeholder="05X-XXXXXXX"></div>'+
+   '<div class="frow"><label>מגמה</label><select id="tTrack">'+Object.keys(scheduleDB).map(t=>'<option>'+t+'</option>').join('')+'</select></div>'+
+   '<div class="frow"><label>מקצוע</label><select id="tSubject"></select></div>'+
+   '<div class="frow"><label>מכסת שיעורים שנתית</label><input id="tQuota" type="number" placeholder="לדוגמה: 160"></div>'+
+   '</div><button class="btn go" style="margin-top:14px" onclick="addTeacher()">+ הוספת מורה</button></div>'+
+  '<div class="card"><h2><span class="dot2"></span>רשימת מורות <span style="font-size:12px;color:var(--muted);font-weight:400" id="tCount"></span></h2><div class="ltable" id="tList"></div></div>';
+  const trackSel=document.getElementById('tTrack');trackSel.onchange=fillSubjForTrack;fillSubjForTrack();renderTeacherList();};
+function fillSubjForTrack(){const tr=document.getElementById('tTrack').value;document.getElementById('tSubject').innerHTML=subjectsDB[tr].map(s=>'<option>'+s.sub+'</option>').join('');}
+function addTeacher(){const name=document.getElementById('tName').value.trim();if(!name){toast('נא להזין שם מורה',true);return;}
+  teachersDB.push({name,tz:document.getElementById('tTz').value.trim()||'—',phone:document.getElementById('tPhone').value.trim()||'—',track:document.getElementById('tTrack').value,subject:document.getElementById('tSubject').value,quota:+document.getElementById('tQuota').value||0,active:true});
+  document.getElementById('tName').value='';document.getElementById('tTz').value='';document.getElementById('tPhone').value='';document.getElementById('tQuota').value='';
+  renderTeacherList();toast('✓ '+name+' נוספה למגמה');}
+function renderTeacherList(){let h='<div class="lrow head"><div class="grow">שם</div><div style="width:110px">מקצוע</div><div style="width:90px">מגמה</div><div style="width:70px">מכסה</div><div style="width:80px">סטטוס</div></div>';
+  teachersDB.forEach(t=>{h+='<div class="lrow"><div class="grow"><b>'+t.name+'</b><div style="font-size:11px;color:var(--muted)">'+t.tz+' · '+t.phone+'</div></div><div style="width:110px;color:var(--muted)">'+t.subject+'</div><div style="width:90px;color:var(--muted)">'+t.track+'</div><div style="width:70px;color:var(--muted)">'+(t.quota||'—')+'</div><div style="width:80px"><span class="badge2 '+(t.active?'on':'off')+'">'+(t.active?'פעילה':'לא פעילה')+'</span></div></div>';});
+  document.getElementById('tList').innerHTML=h;document.getElementById('tCount').textContent='('+teachersDB.length+')';}
+
+RENDER.co_subjects=(m)=>{m.innerHTML='<div class="pagehead"><div><h1>מקצועות ומכסות</h1><div class="ph-s">המכסה היא תזכורת בלבד, לא חסימה</div></div>'+
+  '<div class="filter">מגמה:<select id="csTrack">'+Object.keys(subjectsDB).map(t=>'<option'+(t===curTrack?' selected':'')+'>'+t+'</option>').join('')+'</select></div></div>'+
+  '<div class="card"><h2><span class="dot2"></span>הוספת מקצוע</h2><div class="formgrid">'+
+   '<div class="frow"><label>שם המקצוע</label><input id="csName" placeholder="שם המקצוע"></div>'+
+   '<div class="frow"><label>מכסת שיעורים שנתית</label><input id="csQuota" type="number" placeholder="לדוגמה: 120"></div>'+
+   '<div class="frow"><label>סמסטר</label><select id="csSem"><option>שנתי</option><option>א׳</option><option>ב׳</option></select></div>'+
+   '</div><button class="btn go" style="margin-top:14px" onclick="addSubject()">+ הוספת מקצוע</button></div>'+
+  '<div class="card"><h2><span class="dot2"></span>מקצועות במגמה</h2><div class="ltable" id="csList"></div></div>';
+  document.getElementById('csTrack').onchange=()=>{curTrack=document.getElementById('csTrack').value;renderSubjList();};renderSubjList();};
+function renderSubjList(){const tr=document.getElementById('csTrack').value;let h='<div class="lrow head"><div class="grow">מקצוע</div><div style="width:90px">מכסה</div><div style="width:90px">סמסטר</div></div>';
+  subjectsDB[tr].forEach(s=>{h+='<div class="lrow"><div class="grow"><b>'+s.sub+'</b></div><div style="width:90px;color:var(--muted)">'+s.quota+' שיעורים</div><div style="width:90px;color:var(--muted)">'+s.sem+'</div></div>';});
+  document.getElementById('csList').innerHTML=h;}
+function addSubject(){const tr=document.getElementById('csTrack').value,name=document.getElementById('csName').value.trim();if(!name){toast('נא להזין שם מקצוע',true);return;}
+  subjectsDB[tr].push({sub:name,quota:+document.getElementById('csQuota').value||0,sem:document.getElementById('csSem').value});
+  document.getElementById('csName').value='';document.getElementById('csQuota').value='';renderSubjList();toast('✓ '+name+' נוסף למגמת '+tr);}
+
+RENDER.co_schedule=(m)=>{m.innerHTML='<div class="pagehead"><div><h1>שיבוץ שיעורים</h1><div class="ph-s">לחצי על משבצת פנויה (+) כדי לשבץ · על שיעור כדי להסיר</div></div>'+
+  '<div class="filter">מגמה:<select id="trackSel"></select></div></div>'+
+  '<div class="banner"><span class="bi">🗓️</span><div>בחרי משבצת ריקה ← מקצוע ומורה ← השיעור נכנס. אם המורה כבר משובצת באותה שעה — המערכת <b>חוסמת</b>.</div></div>'+
+  '<div class="showing">משבצת: <span class="lp k">קודש · משותף (נעול)</span><span style="color:var(--muted)">+</span><span class="lp t" id="trkLabel">מגמת '+curTrack+'</span></div>'+
+  '<div class="gridcard"><div class="tt" id="tt"></div><div class="legend" id="legend"></div></div>';
+  const sel=document.getElementById('trackSel');Object.keys(scheduleDB).forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent='מגמת '+t;if(t===curTrack)o.selected=true;sel.appendChild(o);});
+  sel.onchange=()=>{curTrack=sel.value;document.getElementById('trkLabel').textContent='מגמת '+curTrack;redrawCo();};
+  redrawCo();};
+
+RENDER.co_send=(m)=>{m.innerHTML='<div class="pagehead"><div><h1>שליחה לאישור</h1><div class="ph-s">לאחר השלמת השיבוץ — שליחה למנהלת</div></div></div>'+
+  '<div class="card"><h2><span class="dot2"></span>סטטוס המערכת</h2><p class="hs">מגמת '+curTrack+'</p>'+
+   '<div class="pipe"><div class="step done"><span class="n">✓</span><b>טיוטה</b></div><div class="arrow"></div><div class="step active"><span class="n">2</span><b>מוכן לשליחה</b></div><div class="arrow"></div><div class="step muted"><span class="n">3</span><b>בבדיקת מנהלת</b></div><div class="arrow"></div><div class="step muted"><span class="n">4</span><b>אושר</b></div></div>'+
+   '<div style="display:flex;gap:20px;margin:16px 0;font-size:13.5px;flex-wrap:wrap"><div>שיבוצים: <b>'+scheduleDB[curTrack].length+'</b></div><div>מורות: <b>'+teachersDB.filter(t=>t.track===curTrack).length+'</b></div><div>מקצועות: <b>'+subjectsDB[curTrack].length+'</b></div></div>'+
+   '<button class="btn go" onclick="sendApproval()">📤 שליחה לאישור המנהלת</button></div>';};
+function sendApproval(){toast('✓ המערכת נשלחה לאישור המנהלת');}
+
+/* ---- SECRETARY ---- */
+RENDER.sec_students=(m)=>{m.innerHTML='<div class="pagehead"><div><h1>שיבוץ תלמידות</h1><div class="ph-s">שיוך תלמידה למגמה</div></div></div>'+
+  '<div class="twocol"><div class="card"><h2><span class="dot2"></span>ממתינות לשיבוץ <span id="unCount" style="font-size:12px;color:var(--muted);font-weight:400"></span></h2><p class="hs">בחרי מגמה לכל תלמידה</p><div id="unList"></div></div>'+
+  '<div class="card"><h2><span class="dot2"></span>תלמידות משובצות</h2><div id="asList"></div></div></div>';
+  renderStudents();};
+function renderStudents(){const un=studentsDB.filter(s=>!s.track),as=studentsDB.filter(s=>s.track);
+  const opts=Object.keys(scheduleDB).map(t=>'<option value="'+t+'">'+t+'</option>').join('');
+  document.getElementById('unList').innerHTML=un.length?un.map((s)=>{const gi=studentsDB.indexOf(s);
+    return '<div class="qa"><div class="qi">🧑‍🎓</div><div class="qt"><b>'+s.name+'</b><span>טרם שובצה</span></div><select class="badge2 neu" style="border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-family:Heebo" id="st'+gi+'">'+opts+'</select><button class="btn go sm" onclick="assignStudent('+gi+')">שבץ</button></div>';}).join(''):'<div class="emptyp">כל התלמידות שובצו ✓</div>';
+  document.getElementById('unCount').textContent='('+un.length+')';
+  let h='<div class="lrow head"><div class="grow">תלמידה</div><div style="width:120px">מגמה</div></div>';
+  as.forEach(s=>{h+='<div class="lrow"><div class="grow">'+s.name+'</div><div style="width:120px"><span class="badge2 on">'+s.track+'</span></div></div>';});
+  document.getElementById('asList').innerHTML=h;}
+function assignStudent(gi){const tr=document.getElementById('st'+gi).value;studentsDB[gi].track=tr;renderStudents();toast('✓ '+studentsDB[gi].name+' שובצה למגמת '+tr);}
+
+RENDER.sec_attendance=(m)=>{m.innerHTML='<div class="pagehead"><div><h1>תיקון נוכחות</h1><div class="ph-s">רק המזכירה רשאית לתקן דיווח נוכחות לאחר שליחה</div></div></div>'+
+  '<div class="banner warn"><span class="bi">✏️</span><div>מורה אינה יכולה לערוך דיווח שנשלח. <b>המזכירה כן</b> — בחרי דיווח כדי לתקן.</div></div>'+
+  '<div class="attwrap"><div><div style="font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:10px">דיווחים שנשלחו</div><div id="sesslist"></div></div><div class="panel" id="attpanel"></div></div>';
+  renderSessList(true);renderPanel(true);};
+
+RENDER.sec_receipts=(m)=>{m.innerHTML='<div class="pagehead"><div><h1>קבלות מרצים</h1><div class="ph-s">העלאת קבלה חד-פעמית ושיוך להתמחות</div></div></div>'+
+  '<div class="card"><h2><span class="dot2"></span>העלאת קבלה</h2><div class="formgrid">'+
+   '<div class="frow"><label>שם המרצה / ספק</label><input id="rcProv" placeholder="שם"></div>'+
+   '<div class="frow"><label>סכום (₪)</label><input id="rcAmt" type="number" placeholder="0"></div>'+
+   '<div class="frow"><label>שיוך להתמחות</label><select id="rcTrack">'+Object.keys(scheduleDB).map(t=>'<option>'+t+'</option>').join('')+'</select></div>'+
+   '<div class="frow"><label>קובץ קבלה</label><input id="rcFile" placeholder="בחרי קובץ PDF…" value="קבלה.pdf"></div>'+
+   '</div><button class="btn go" style="margin-top:14px" onclick="uploadReceipt()">🧾 העלאת קבלה</button></div>'+
+  '<div class="card"><h2><span class="dot2"></span>קבלות שהועלו</h2><div class="ltable" id="rcList"></div></div>';
+  renderReceipts();};
+function uploadReceipt(){const p=document.getElementById('rcProv').value.trim();if(!p){toast('נא להזין שם מרצה',true);return;}
+  receiptsDB.push({provider:p,amount:+document.getElementById('rcAmt').value||0,track:document.getElementById('rcTrack').value,status:'pending',file:document.getElementById('rcFile').value||'קבלה.pdf'});
+  document.getElementById('rcProv').value='';document.getElementById('rcAmt').value='';renderReceipts();toast('✓ הקבלה הועלתה · ממתינה לאישור');}
+function renderReceipts(){let h='<div class="lrow head"><div class="grow">מרצה</div><div style="width:90px">סכום</div><div style="width:100px">התמחות</div><div style="width:100px">סטטוס</div></div>';
+  receiptsDB.forEach(r=>{h+='<div class="lrow"><div class="grow"><b>'+r.provider+'</b><div style="font-size:11px;color:var(--muted)">📎 '+r.file+'</div></div><div style="width:90px;color:var(--muted)">₪ '+r.amount.toLocaleString()+'</div><div style="width:100px;color:var(--muted)">'+r.track+'</div><div style="width:100px"><span class="badge2 '+(r.status==='paid'?'on':'neu')+'">'+(r.status==='paid'?'שולם':'ממתין')+'</span></div></div>';});
+  const el=document.getElementById('rcList');if(el)el.innerHTML=h;}
+
+/* ---- PAYROLL ---- */
+RENDER.pay_payroll=(m)=>{m.innerHTML='<div class="pagehead"><div><h1>שכר חודשי</h1><div class="ph-s">סיון תשפ״ו · שכר = סך שיעורים שדווחה בהם נוכחות × תעריף</div></div></div>'+
+  '<div class="banner"><span class="bi">💵</span><div>סימון <b>שולם</b> מזין אוטומטית את שכבת "נוצל בפועל" בתקציב.</div></div>'+
+  '<div class="ltable" id="payList"></div>';renderPayroll();};
+function renderPayroll(){const cur=paymentsDB.filter(p=>p.month==='סיון');let h='<div class="lrow head"><div class="grow">מורה</div><div style="width:100px">שיעורים</div><div style="width:90px">חודש</div><div style="width:150px">פעולה</div></div>';
+  cur.forEach(p=>{const gi=paymentsDB.indexOf(p);h+='<div class="lrow"><div class="grow"><b>'+p.teacher+'</b></div><div style="width:100px;color:var(--muted)">'+p.lessons+' שיעורים</div><div style="width:90px;color:var(--muted)">'+p.month+'</div><div style="width:150px">'+
+    (p.status==='paid'?'<span class="badge2 on">✓ שולם</span>':'<button class="btn gold sm" onclick="markPaid('+gi+')">סימון שולם</button>')+'</div></div>';});
+  const el=document.getElementById('payList');if(el)el.innerHTML=h;}
+function markPaid(gi){paymentsDB[gi].status='paid';renderPayroll();toast('✓ '+paymentsDB[gi].teacher+' · סומן כשולם');}
+
+/* ---- ACCOUNTS ---- */
+RENDER.acc_receipts=(m)=>{m.innerHTML='<div class="pagehead"><div><h1>אישור תשלומים</h1><div class="ph-s">קבלות מרצים שממתינות לאישור תשלום</div></div></div>'+
+  '<div class="ltable" id="accList"></div>';renderAccReceipts();};
+function renderAccReceipts(){let h='<div class="lrow head"><div class="grow">מרצה</div><div style="width:90px">סכום</div><div style="width:100px">התמחות</div><div style="width:150px">פעולה</div></div>';
+  receiptsDB.forEach(r=>{const gi=receiptsDB.indexOf(r);h+='<div class="lrow"><div class="grow"><b>'+r.provider+'</b><div style="font-size:11px;color:var(--muted)">📎 '+r.file+'</div></div><div style="width:90px;color:var(--muted)">₪ '+r.amount.toLocaleString()+'</div><div style="width:100px;color:var(--muted)">'+r.track+'</div><div style="width:150px">'+
+    (r.status==='paid'?'<span class="badge2 on">✓ שולם</span>':'<button class="btn gold sm" onclick="payReceipt('+gi+')">אישור תשלום</button>')+'</div></div>';});
+  const el=document.getElementById('accList');if(el)el.innerHTML=h;}
+function payReceipt(gi){receiptsDB[gi].status='paid';renderAccReceipts();toast('✓ תשלום אושר ל'+receiptsDB[gi].provider);}
+
+/* ---- TEACHER ---- */
+RENDER.myboard=(m)=>{m.innerHTML='<div class="pagehead"><div><h1>המערכת שלי</h1><div class="ph-s">מגמת תכנות · השיעורים שלך מודגשים</div></div></div>'+
+  '<div class="banner"><span class="bi">📚</span><div>את משובצת ב<b>מגמת תכנות</b> — מוצגת <b>כל מערכת המגמה</b>, השיעורים שלך מודגשים במסגרת זהב.</div></div>'+
+  '<div class="gridcard"><div class="tt" id="tt"></div><div class="legend" id="legend"></div></div>';
+  const blk=shared.concat(scheduleDB['תכנות']);drawTT('tt',blk,{me:ME});buildLegend('legend',blk,true);};
+
+RENDER.attend=(m)=>{m.innerHTML='<div class="pagehead"><div><h1>דיווח נוכחות</h1><div class="ph-s">בחרי מפגש ודווחי · לאחר שליחה הדיווח נעול</div></div></div>'+
+  '<div class="banner warn"><span class="bi">📝</span><div><b>אפשר לדווח גם על מפגשים קודמים</b> — אך לאחר שליחה הדיווח נעול ולתיקון פונים למזכירה.</div></div>'+
+  '<div class="attwrap"><div><div style="font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:10px">המפגשים שלך</div><div id="sesslist"></div></div><div class="panel" id="attpanel"></div></div>';
+  renderSessList(false);renderPanel(false);};
+function renderSessList(secMode){const sl=document.getElementById('sesslist');if(!sl)return;sl.innerHTML='';
+  const list=secMode?sessions.filter(s=>s.status==='done'):sessions;
+  if(!list.length){sl.innerHTML='<div class="emptyp" style="padding:20px">אין דיווחים</div>';return;}
+  list.forEach(s=>{const el=document.createElement('div');el.className='sess'+(activeSess===s.id?' on':'');
+    el.innerHTML='<div class="si">'+(s.status==='done'?'✓':'📝')+'</div><div class="st"><b>'+s.sub+'</b><span>'+s.day+' · '+s.date+' · '+s.slots+'</span></div><span class="pill '+(s.status==='done'?'done':'pend')+'">'+(s.status==='done'?'דווח':'ממתין')+'</span>';
+    el.onclick=()=>{activeSess=s.id;renderSessList(secMode);renderPanel(secMode);};sl.appendChild(el);});
+  const pend=sessions.filter(s=>s.status==='pending').length;const nb=document.querySelector('.navitem[data-id="attend"] .nbadge');if(nb){if(pend)nb.textContent=pend;else nb.style.display='none';}}
+function renderPanel(secMode){const panel=document.getElementById('attpanel');if(!panel)return;const s=sessions.find(x=>x.id===activeSess);
+  if(!s){panel.innerHTML='<div class="emptyp">בחרי מפגש מהרשימה 👈</div>';return;}
+  const editable=(s.status==='pending')||secMode; // secretary can edit done ones
+  if(!editable){const abs=s.absent||[];let rows=students.map(n=>'<div class="stud"><span class="nm">'+n+'</span><span class="pill '+(abs.includes(n)?'pend':'done')+'" style="font-size:11px">'+(abs.includes(n)?'חיסור':'נכחה')+'</span></div>').join('');
+    panel.innerHTML='<div class="ph"><h3>'+s.sub+'</h3><div class="meta">'+s.day+' · '+s.date+' · '+s.slots+'</div></div><div class="countbar"><span class="cp">נכחו: '+(students.length-abs.length)+'</span><span class="ca">חיסורים: '+abs.length+'</span></div>'+rows+'<div class="lockmsg">🔒 הדיווח נשלח ונעול · לתיקון יש לפנות למזכירה.</div>';return;}
+  if(!attState[s.id]){attState[s.id]={};students.forEach(n=>attState[s.id][n]=(s.absent&&s.absent.includes(n))?'abs':'pres');}const st=attState[s.id];
+  let rows=students.map(n=>'<div class="stud"><span class="nm">'+n+'</span><div class="att-toggle"><button class="pres'+(st[n]==='pres'?' on':'')+'" onclick="setAtt(\''+s.id+'\',\''+n+'\',\'pres\')">נכחה</button><button class="abs'+(st[n]==='abs'?' on':'')+'" onclick="setAtt(\''+s.id+'\',\''+n+'\',\'abs\')">חיסור</button></div></div>').join('');
+  const pres=Object.values(st).filter(v=>v==='pres').length;
+  panel.innerHTML='<div class="ph"><h3>'+s.sub+'</h3><div class="meta">'+s.day+' · '+s.date+' · '+s.slots+(secMode?' · <b style="color:var(--amber)">מצב תיקון מזכירה</b>':'')+'</div></div><div class="countbar"><span class="cp">נכחו: '+pres+'</span><span class="ca">חיסורים: '+(students.length-pres)+'</span></div>'+rows+'<div class="submit"><button class="btn go" onclick="submitAtt(\''+s.id+'\','+(secMode?'true':'false')+')">'+(secMode?'שמירת תיקון':'שליחת דיווח')+'</button><span style="font-size:12.5px;color:var(--muted)">'+(secMode?'תיקון מתועד ביומן.':'לאחר שליחה נעול.')+'</span></div>';}
+function setAtt(sid,name,val){attState[sid][name]=val;renderPanel(role==='secretary');}
+function submitAtt(sid,secMode){const s=sessions.find(x=>x.id===sid);if(!s)return;const st=attState[sid]||{};s.absent=students.filter(n=>st[n]==='abs');s.status='done';renderSessList(secMode);renderPanel(secMode);toast(secMode?'✓ התיקון נשמר ותועד ביומן':'✓ הדיווח נשלח · נקלט ונעול');}
+
+RENDER.myreports=(m)=>{m.innerHTML='<div class="pagehead"><div><h1>הדיווחים שלי</h1><div class="ph-s">נוכחות ושעות בלבד · ללא נתוני שכר</div></div></div>'+
+  '<div class="quota"><div class="qtop"><b>דיווחי נוכחות — סיון תשפ״ו</b><span id="qtxt"></span></div><div class="qbar"><i></i></div><p class="qnote"></p></div>'+
+  '<div class="ltable" id="rtable"></div>';
+  const hist=[{d:'כ״ז סיון',s:'תכנות'},{d:'כ״ז סיון',s:'פיתוח Web'},{d:'כ״ה סיון',s:'תכנות',done:1},{d:'כ״א סיון',s:'תכנות',done:1},{d:'י״ט סיון',s:'פיתוח Web',done:1},{d:'י״ד סיון',s:'תכנות',done:1},{d:'י״ב סיון',s:'פיתוח Web',done:1}];
+  const map={'תכנות-כ״ז סיון':sessions.find(x=>x.id==='s1'),'פיתוח Web-כ״ז סיון':sessions.find(x=>x.id==='s2')};
+  let rows='<div class="lrow head"><div style="width:88px">תאריך</div><div class="grow">מקצוע</div><div style="width:100px">היקף</div><div style="width:90px">סטטוס</div></div>',reported=0;
+  hist.forEach(r=>{const live=map[r.s+'-'+r.d];const done=live?(live.status==='done'):r.done;if(done)reported++;
+    rows+='<div class="lrow"><div style="width:88px;font-weight:700;color:var(--brand)">'+r.d+'</div><div class="grow">'+r.s+'</div><div style="width:100px;color:var(--muted)">2 שיעורים</div><div style="width:90px"><span class="badge2 '+(done?'on':'off')+'">'+(done?'דווח ✓':'חסר')+'</span></div></div>';});
+  document.getElementById('rtable').innerHTML=rows;
+  document.getElementById('qtxt').textContent=reported+' מתוך '+hist.length+' מפגשים דווחו';
+  document.querySelector('.qbar i').style.width=Math.round(reported/hist.length*100)+'%';
+  document.querySelector('.qnote').innerHTML='💡 המכסה היא תזכורת בלבד, לא חסימה. '+(hist.length-reported>0?('נותרו '+(hist.length-reported)+' מפגשים לדיווח לפני סגירת החודש.'):'כל הכבוד — כל המפגשים דווחו!');};
+</script>
